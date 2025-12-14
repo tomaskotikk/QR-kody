@@ -17,8 +17,23 @@ const sizeMap = {
   large: 400,
 }
 
+const responsiveSizeMap = {
+  small: { default: 200, mobile: 180 },
+  medium: { default: 300, mobile: 250 },
+  large: { default: 400, mobile: 300 },
+}
+
 export default function QRDisplay({ spaydString, size, onSizeChange }: QRDisplayProps) {
   const qrRef = useRef<HTMLDivElement>(null)
+
+  // Detekce mobilního zařízení
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 640
+
+  // Získání velikosti QR kódu s ohledem na responsive design
+  const getQRSize = () => {
+    const sizeConfig = responsiveSizeMap[size]
+    return isMobile ? sizeConfig.mobile : sizeConfig.default
+  }
 
   const downloadQR = () => {
     const canvas = qrRef.current?.querySelector('canvas')
@@ -57,12 +72,12 @@ export default function QRDisplay({ spaydString, size, onSizeChange }: QRDisplay
       <div className="flex flex-col md:flex-row gap-6">
         <div className="flex-1 flex justify-center">
           <div ref={qrRef}>
-            <QRCode value={spaydString} size={sizeMap[size]} />
+            <QRCode value={spaydString} size={getQRSize()} />
           </div>
         </div>
 
         <div className="flex-1 space-y-4">
-          <div>
+          <div className="hidden sm:block">
             <label className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               <Settings size={16} />
               Velikost QR kódu
