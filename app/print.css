@@ -1,0 +1,30 @@
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .qr-print, .qr-print * {
+    visibility: visible;
+  }
+  .qr-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .qr-print canvas {
+    max-width: 300px;
+    max-height: 300px;
+  }
+  .qr-print .spayd-text {
+    margin-top: 20px;
+    font-family: monospace;
+    font-size: 12px;
+    word-break: break-all;
+    text-align: center;
+  }
+}
